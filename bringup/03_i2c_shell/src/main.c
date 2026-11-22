@@ -16,35 +16,36 @@
 static const struct gpio_dt_spec led0 = GPIO_DT_SPEC_GET(LED0_NODE, gpios);
 static const struct gpio_dt_spec led1 = GPIO_DT_SPEC_GET(LED1_NODE, gpios);
 
-void main(void)
+int main(void)
 {
 	int ret;
 
 	if (!device_is_ready(led0.port) ||
 		!device_is_ready(led1.port)) {
-		return;
+		return -ENODEV;
 	}
 
 	ret = gpio_pin_configure_dt(&led0, GPIO_OUTPUT_ACTIVE);
 	if (ret < 0) {
-		return;
+		return ret;
 	}
 
 	ret = gpio_pin_configure_dt(&led1, GPIO_OUTPUT_INACTIVE);
 	if (ret < 0) {
-		return;
+		return ret;
 	}
 
 	printk("Hello World! %s\n", CONFIG_BOARD);
 	while (1) {
 		ret = gpio_pin_toggle_dt(&led0);
 		if (ret < 0) {
-			return;
+			return ret;
 		}
 		ret = gpio_pin_toggle_dt(&led1);
 		if (ret < 0) {
-			return;
+			return ret;
 		}
 		k_msleep(SLEEP_TIME_MS);
 	}
+	return 0;
 }

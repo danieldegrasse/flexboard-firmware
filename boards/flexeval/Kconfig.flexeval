@@ -2,6 +2,5 @@
 # SPDX-License-Identifier: Apache-2.0
 
 config BOARD_FLEXEVAL
-	bool "FlexEval LED Kit"
-	depends on SOC_SERIES_KINETIS_K2X
+	select SOC_MK22F12
 	select SOC_PART_NUMBER_MK22FX512VLQ12

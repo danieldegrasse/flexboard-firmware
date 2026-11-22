@@ -211,70 +211,42 @@ int led_channel_write(struct led_matrix *inst)
 	return 0;
 }
 
-static int led_blink_test(struct led_matrix *inst)
-{
-	int ret;
-	uint64_t delta = k_uptime_get();
-
-	/* Phase 1: blink LEDs with low delay */
-	printk("%s: Blink LEDs with low delay \n", __func__);
-	for (uint8_t row = 0; row < SW_ROW_COUNT; row++) {
-		for (uint8_t col = 0; col < SW_COL_COUNT; col++) {
-			ret = led_matrix_blink(inst, row, col, 560, 560);
-			if (ret < 0) {
-				printk("Error: could not set blink mode: (%d)\n", ret);
-				return ret;
-			}
-		}
-	}
-	printk("LED blink routine took %llu ms\n", k_uptime_delta(&delta));
-	k_msleep(5000);
-	return 0;
-}
-
-void main(void)
+int main(void)
 {
 	int ret;
 	if (!device_is_ready(mat1.led_dev)) {
 		printk("LED controller 1 is not ready\n");
-		return;
+		return -ENODEV;
 	}
 	if (!device_is_ready(mat2.led_dev)) {
 		printk("LED controller 2 is not ready\n");
-		return;
+		return -ENODEV;
 	}
 	while (1) {
-		ret = led_blink_test(&mat1);
-		if (ret < 0) {
-			return;
-		}
 		ret = led_channel_write(&mat1);
 		if (ret < 0) {
-			return;
+			return ret;
 		}
 		ret = led_brightness(&mat1);
 		if (ret < 0) {
-			return;
+			return ret;
 		}
 		ret = led_on_off(&mat1);
 		if (ret < 0) {
-			return;
-		}
-		ret = led_blink_test(&mat2);
-		if (ret < 0) {
-			return;
+			return ret;
 		}
 		ret = led_channel_write(&mat2);
 		if (ret < 0) {
-			return;
+			return ret;
 		}
 		ret = led_brightness(&mat2);
 		if (ret < 0) {
-			return;
+			return ret;
 		}
 		ret = led_on_off(&mat2);
 		if (ret < 0) {
-			return;
+			return ret;
 		}
 	}
+	return 0;
 }

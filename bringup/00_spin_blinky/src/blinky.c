@@ -1,5 +1,5 @@
 /*
- * Copyright 2022, Daniel DeGrasse
+ * Copyright 2022,2026 Daniel DeGrasse
  *
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -26,14 +26,14 @@ extern void _debug_loop(void); /* Assembly function  to loop at boot */
  * This function will be called at platform boot. We will use it
  * to blink the LED in a loop.
  */
-void z_arm_platform_init(void)
+void SystemInitHook(void)
 {
 	uint32_t pcr;
 	volatile uint32_t i, j;
 
 	_debug_loop();
 
-	GPIO_Type *gpio_base = 
+	GPIO_Type *gpio_base =
 		(GPIO_Type *)DT_REG_ADDR(LED_DEV_NODE);
 	const uint8_t gpio_pin = DT_GPIO_PIN(DT_ALIAS(led0), gpios);
 	PORT_Type *port_base =

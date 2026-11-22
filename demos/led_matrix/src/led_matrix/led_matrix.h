@@ -48,18 +48,6 @@ int led_matrix_set_brightness(struct led_matrix *inst, uint8_t row,
         uint8_t col, uint8_t value);
 
 /**
- * Blinks an LED in the matrix
- * @param inst: led matrix framework instance
- * @param row: led row index
- * @param col: led column index
- * @param delay_on: on delay in milliseconds
- * @param delay_off: off delay in milliseconds
- * @return 0 on success, or negative value on error
-*/
-int led_matrix_blink(struct led_matrix *inst, uint8_t row, uint8_t col,
-        uint32_t delay_on, uint32_t delay_off);
-
-/**
  * Gets hardware index of a given LED. Can be used for direct interaction
  * with LED API.
  * @param inst: led matrix framework instance

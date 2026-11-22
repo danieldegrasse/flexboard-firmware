@@ -3,9 +3,6 @@
 
 if BOARD_FLEXEVAL
 
-config BOARD
-	default "flexeval"
-
 config OSC_XTAL0_FREQ
 	default 8000000
 
@@ -17,5 +14,8 @@ config MCG_VDIV0
 
 config MCG_FCRDIV
 	default 0
+
+config NUM_IRQS
+	default 81
 
 endif # BOARD_FLEXEVAL

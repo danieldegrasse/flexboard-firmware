@@ -1,13 +1,13 @@
 /*
- * Copyright 2022, Daniel DeGrasse
+ * Copyright 2022,2026 Daniel DeGrasse
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
-.global z_arm_platform_init
+.global SystemInitHook
 
 .thumb
-z_arm_platform_init:
+SystemInitHook:
     mov r0, #0
 _debug_spin:
     cmp r0, #0

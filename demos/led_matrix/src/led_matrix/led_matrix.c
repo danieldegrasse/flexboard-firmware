@@ -99,35 +99,6 @@ int led_matrix_off(struct led_matrix *inst, uint8_t row, uint8_t col)
 }
 
 /**
- * Blinks an LED in the matrix
- * @param inst: led matrix framework instance
- * @param row: led row index
- * @param col: led column index
- * @param delay_on: on delay in milliseconds
- * @param delay_off: off delay in milliseconds
- * @return 0 on success, or negative value on error
-*/
-int led_matrix_blink(struct led_matrix *inst, uint8_t row, uint8_t col,
-        uint32_t delay_on, uint32_t delay_off)
-{
-        int ret;
-        uint32_t led_idx;
-
-        /* Check arguments */
-        if (inst == NULL ||
-                row >= inst->sw_row ||
-                col >= inst->sw_col) {
-                return -EINVAL;
-        }
-
-        ret = led_matrix_hw_index(inst, row, col, &led_idx);
-        if (ret < 0) {
-                return ret;
-        }
-        return led_blink(inst->led_dev, led_idx, delay_on, delay_off);
-}
-
-/**
  * Sets brightness of LED in matrix
  * @param inst: led matrix framework instance
  * @param row: led row index

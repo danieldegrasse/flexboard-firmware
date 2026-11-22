@@ -21,45 +21,29 @@ manifest:
   remotes:
     - name: upstream
       url-base: https://github.com/zephyrproject-rtos
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
     - name: danieldegrasse
       url-base: https://github.com/danieldegrasse
 
   #
   # Please add items below based on alphabetical order
   projects:
-    - name: hal_nxp
-      revision: 4c992b5db0ea6960f910199dd50310d0f7a766c7
-      remote: danieldegrasse
-      path: modules/hal/nxp
-      groups:
-        - hal
-    - name: cmsis
-      revision: 74981bf893e8b10931464b9945e2143d99a3f0a3
-      path: modules/hal/cmsis
-      groups:
-        - hal
-    - name: mcuboot
-      revision: 9fc844dc7f3f285f0d5c5687f18eb8b60e3bc0ad
-      remote: danieldegrasse
-      path: bootloader/mcuboot
-    - name: lvgl
-      revision: 5ab83099854719ed326b6ecb9b09b07b1eee4818
-      path: modules/lib/gui/lvgl
-      remote: upstream
-    - name: mbedtls
-      revision: 6e166050075688fd3cf3d0cb3fc34a1c52df2496
-      path: modules/crypto/mbedtls
-      groups:
-        - crypto
     - name: zephyr
-      revision: 69346561e3309b8d402a896e4bbe4c8a84b51470
+      revision: bd4fe74dadcdb1cebb54972950854a0c8820e8d9
       remote: danieldegrasse
       path: zephyr
-      import: false
+      import:
+        name-allowlist:
+          - hal_nxp
+          - cmsis
+          - mcuboot
+          - lvgl
+          - mbedtls
       west-commands: scripts/west-commands.yml
     - name: zmk
-      revision: ec6b5c91789a4c2053de16b3f88744d66024225a
-      remote: danieldegrasse
+      revision: 4de313367288aad5aeaa1243890e40dc813f7008
+      remote: zmkfirmware
       path: apps/zmk
       import: false
       west-commands: app/scripts/west-commands.yml

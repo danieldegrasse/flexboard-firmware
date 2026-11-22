@@ -7,7 +7,7 @@
 /dts-v1/;
 
 #include <zephyr/dt-bindings/gpio/gpio.h>
-#include <nxp/nxp_k22fxq512.dtsi>
+#include <nxp/nxp_k22fx512.dtsi>
 
 #include "flexeval-pinctrl.dtsi"
 
