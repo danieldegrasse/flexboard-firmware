@@ -40,13 +40,18 @@ manifest:
           - mcuboot
           - lvgl
           - mbedtls
+          - nanopb
       west-commands: scripts/west-commands.yml
     - name: zmk
       revision: 3aa69d842ba6c89d6e21d37d97fee70a4027a48c
       remote: danieldegrasse
       path: apps/zmk
-      import: false
+      import:
+        file: app/west.yml
+        name-allowlist:
+          - zmk-studio-messages
       west-commands: app/scripts/west-commands.yml
 
+  group-filter: [+optional]
   self:
     path: apps

@@ -27,6 +27,8 @@
 		zmk,kscan = &kscan0;
 		zmk,animation = &root_animation;
 		zmk,watchdog = &wdog;
+		zmk,studio-rpc-uart = &studio_rpc_usb_uart;
+		zmk,physical-layout = &physical_layout0;
 	};
 
 	kscan0: kscan {
@@ -195,4 +197,10 @@
 		key = <CAPS>;
 		color = <HSL(0, 0, 100)>;
 	};
+};
+
+&zephyr_udc0 {
+    studio_rpc_usb_uart: studio_rpc_usb_uart {
+        compatible = "zephyr,cdc-acm-uart";
+    };
 };
