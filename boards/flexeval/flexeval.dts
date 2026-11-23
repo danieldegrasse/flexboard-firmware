@@ -42,11 +42,18 @@
 		};
 	};
 
+	emul_key: emul_key {
+		compatible = "zephyr,gpio-key";
+		#gpio-cells = <2>;
+		gpio-controller;
+		col-gpios = <&gpioe 8 GPIO_ACTIVE_HIGH>;
+		row-gpios = <&gpioe 2 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
+	};
+
 	keys {
 		compatible = "gpio-keys";
 		key1: key1 {
-			gpios = <&gpioe 2 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>,
-				<&gpioe 8 GPIO_ACTIVE_HIGH>;
+			gpios = <&emul_key 0 GPIO_ACTIVE_HIGH>;
 		};
 	};
 };

@@ -1,0 +1,5 @@
+# Copyright 2026 Daniel DeGrasse
+# SPDX-License-Identifier: Apache-2.0
+name: mcuboot
+append:
+  EXTRA_CONF_FILE: mcuboot.conf
