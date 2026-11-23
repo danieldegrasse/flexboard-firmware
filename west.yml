@@ -42,8 +42,8 @@ manifest:
           - mbedtls
       west-commands: scripts/west-commands.yml
     - name: zmk
-      revision: 4de313367288aad5aeaa1243890e40dc813f7008
-      remote: zmkfirmware
+      revision: 3aa69d842ba6c89d6e21d37d97fee70a4027a48c
+      remote: danieldegrasse
       path: apps/zmk
       import: false
       west-commands: app/scripts/west-commands.yml
