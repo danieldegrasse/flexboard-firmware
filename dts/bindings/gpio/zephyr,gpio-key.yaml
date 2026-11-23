@@ -1,0 +1,22 @@
+# Copyright 2026 Daniel DeGrasse
+# SPDX-License-Identifier: Apache-2.0
+
+description: Zephyr GPIO key binding
+
+compatible: "zephyr,gpio-key"
+
+include: [gpio-controller.yaml, base.yaml]
+
+properties:
+  "#gpio-cells":
+    const: 2
+  row-gpios:
+    type: phandle-array
+    description: Row GPIOs for the key. Read to see key press.
+  col-gpios:
+    type: phandle-array
+    description: Column GPIOs for the key. Driven as output to see key press.
+
+gpio-cells:
+  - pin
+  - flags

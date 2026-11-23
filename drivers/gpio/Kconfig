@@ -1,0 +1,9 @@
+# Copyright 2026 Daniel DeGrasse
+# SPDX-License-Identifier: Apache-2.0
+
+config GPIO_KEY
+	bool "GPIO key driver"
+	default y
+	depends on DT_HAS_ZEPHYR_GPIO_KEY_ENABLED
+	help
+	  Enable the GPIO key driver.
