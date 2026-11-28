@@ -4,8 +4,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#define ZMK_BEHAVIORS_KEEP_ALL
+
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
+#include "flexboard_cut.overlay"
 
 #define DEFAULT 0
 #define FUNCTION 1
@@ -60,7 +63,7 @@
 		function_layer {
 			bindings = <
 			&bootloader &animation ANIMATION_NEXT(0)
-			&kp F2 &kp F3 &kp F4 &kp C_PREVIOUS &kp C_PLAY_PAUSE &kp C_NEXT
+			&studio_unlock &kp F3 &kp F4 &kp C_PREVIOUS &kp C_PLAY_PAUSE &kp C_NEXT
 			&kp F8 &kp F9 &kp F10 &kp F11 &kp F12 &kp PSCRN &kp SLCK
 			&kp PAUSE_BREAK &kp C_MUTE &kp C_VOL_DN &kp C_VOL_UP
 			&kp SYSTEM_SLEEP

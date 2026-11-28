@@ -1,0 +1,8 @@
+board:
+  name: flexboard
+  vendor: degrasse
+  variants:
+    - name: cut
+      qualifier: mk22f12
+    - name: full
+      qualifier: mk22f12

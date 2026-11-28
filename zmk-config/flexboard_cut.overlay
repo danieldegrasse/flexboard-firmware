@@ -176,12 +176,15 @@
 	69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 \
 	92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109
 
+#include <physical_layouts.dtsi>
+
 / {
 	chosen {
 		zmk,kscan = &kscan0;
 		zmk,watchdog = &wdog;
-		zmk,matrix_transform = &flexboard_transform;
 		zmk,animation = &root_animation;
+		zmk,studio-rpc-uart = &studio_rpc_usb_uart;
+		zmk,physical-layout = &physical_layout0;
 	};
 
 	flexboard_transform: keymap_transform_0 {
@@ -217,6 +220,124 @@
 			KEY_125 KEY_126 KEY_128 KEY_130 KEY_131 KEY_132
 			KEY_135 KEY_136 KEY_137 KEY_138 KEY_139
 			KEY_140 KEY_141 KEY_142 KEY_143 KEY_144 KEY_145 KEY_146 KEY_147 KEY_148 KEY_149>;
+	};
+
+	physical_layout0: physical_layout_0 {
+		compatible = "zmk,physical-layout";
+		display-name = "Default";
+
+		transform = <&flexboard_transform>;
+		keys  //                  w   h   x   y rot rx ry
+		=    <&key_physical_attrs 100 100 0 200 0 0 0> // KEY_23
+			,<&key_physical_attrs 100 100 199 200 0 0 0> // KEY_25
+			,<&key_physical_attrs 100 100 299 200 0 0 0> // KEY_26
+			,<&key_physical_attrs 100 100 399 200 0 0 0> // KEY_27
+			,<&key_physical_attrs 100 100 500 200 0 0 0> // KEY_28
+			,<&key_physical_attrs 100 100 649 200 0 0 0> // KEY_30_OFFSET
+			,<&key_physical_attrs 100 100 750 200 0 0 0> // KEY_31_OFFSET
+			,<&key_physical_attrs 100 100 849 200 0 0 0> // KEY_32_OFFSET
+			,<&key_physical_attrs 100 100 950 200 0 0 0> // KEY_33_OFFSET
+			,<&key_physical_attrs 100 100 1100 200 0 0 0> // KEY_34
+			,<&key_physical_attrs 100 100 1200 200 0 0 0> // KEY_35
+			,<&key_physical_attrs 100 100 1300 200 0 0 0> // KEY_36
+			,<&key_physical_attrs 100 100 1400 200 0 0 0> // KEY_37
+			,<&key_physical_attrs 100 100 1550 200 0 0 0> // KEY_38
+			,<&key_physical_attrs 100 100 1650 200 0 0 0> // KEY_39
+			,<&key_physical_attrs 100 100 1750 200 0 0 0> // KEY_40
+			,<&key_physical_attrs 100 100 1900 200 0 0 0> // KEY_41
+			,<&key_physical_attrs 100 100 2000 200 0 0 0> // KEY_42
+			,<&key_physical_attrs 100 100 2100 200 0 0 0> // KEY_43
+			,<&key_physical_attrs 100 100 2200 200 0 0 0> // KEY_44
+			,<&key_physical_attrs 100 100 0 350 0 0 0> // KEY_47
+			,<&key_physical_attrs 100 100 99 350 0 0 0> // KEY_48
+			,<&key_physical_attrs 100 100 199 350 0 0 0> // KEY_49
+			,<&key_physical_attrs 100 100 299 350 0 0 0> // KEY_50
+			,<&key_physical_attrs 100 100 399 350 0 0 0> // KEY_51
+			,<&key_physical_attrs 100 100 500 350 0 0 0> // KEY_52
+			,<&key_physical_attrs 100 100 599 350 0 0 0> // KEY_53
+			,<&key_physical_attrs 100 100 700 350 0 0 0> // KEY_54
+			,<&key_physical_attrs 100 100 800 350 0 0 0> // KEY_55
+			,<&key_physical_attrs 100 100 899 350 0 0 0> // KEY_56
+			,<&key_physical_attrs 100 100 1000 350 0 0 0> // KEY_57
+			,<&key_physical_attrs 100 100 1100 350 0 0 0> // KEY_58
+			,<&key_physical_attrs 100 100 1200 350 0 0 0> // KEY_59
+			,<&key_physical_attrs 200 100 1300 350 0 0 0> // KEY_60
+			,<&key_physical_attrs 100 100 1550 350 0 0 0> // KEY_61
+			,<&key_physical_attrs 100 100 1650 350 0 0 0> // KEY_62
+			,<&key_physical_attrs 100 100 1750 350 0 0 0> // KEY_63
+			,<&key_physical_attrs 100 100 1900 350 0 0 0> // KEY_64
+			,<&key_physical_attrs 100 100 2000 350 0 0 0> // KEY_65
+			,<&key_physical_attrs 100 100 2100 350 0 0 0> // KEY_66
+			,<&key_physical_attrs 100 100 2200 350 0 0 0> // KEY_67
+			,<&key_physical_attrs 150 100 0 450 0 0 0> // KEY_70
+			,<&key_physical_attrs 100 100 149 450 0 0 0> // KEY_71
+			,<&key_physical_attrs 100 100 250 450 0 0 0> // KEY_72
+			,<&key_physical_attrs 100 100 350 450 0 0 0> // KEY_73
+			,<&key_physical_attrs 100 100 449 450 0 0 0> // KEY_74
+			,<&key_physical_attrs 100 100 550 450 0 0 0> // KEY_75
+			,<&key_physical_attrs 100 100 649 450 0 0 0> // KEY_76
+			,<&key_physical_attrs 100 100 750 450 0 0 0> // KEY_77
+			,<&key_physical_attrs 100 100 849 450 0 0 0> // KEY_78
+			,<&key_physical_attrs 100 100 950 450 0 0 0> // KEY_79
+			,<&key_physical_attrs 100 100 1050 450 0 0 0> // KEY_80
+			,<&key_physical_attrs 100 100 1150 450 0 0 0> // KEY_81
+			,<&key_physical_attrs 100 100 1250 450 0 0 0> // KEY_82
+			,<&key_physical_attrs 150 100 1350 450 0 0 0> // KEY_83
+			,<&key_physical_attrs 100 100 1550 450 0 0 0> // KEY_84
+			,<&key_physical_attrs 100 100 1650 450 0 0 0> // KEY_85
+			,<&key_physical_attrs 100 100 1750 450 0 0 0> // KEY_86
+			,<&key_physical_attrs 100 100 1900 450 0 0 0> // KEY_87
+			,<&key_physical_attrs 100 100 2000 450 0 0 0> // KEY_88
+			,<&key_physical_attrs 100 100 2100 450 0 0 0> // KEY_89
+			,<&key_physical_attrs 100 100 2200 450 0 0 0> // KEY_90
+			,<&key_physical_attrs 175 100 0 550 0 0 0> // KEY_93
+			,<&key_physical_attrs 100 100 174 550 0 0 0> // KEY_94
+			,<&key_physical_attrs 100 100 274 550 0 0 0> // KEY_95
+			,<&key_physical_attrs 100 100 375 550 0 0 0> // KEY_96
+			,<&key_physical_attrs 100 100 474 550 0 0 0> // KEY_97
+			,<&key_physical_attrs 100 100 575 550 0 0 0> // KEY_98
+			,<&key_physical_attrs 100 100 675 550 0 0 0> // KEY_99
+			,<&key_physical_attrs 100 100 774 550 0 0 0> // KEY_100
+			,<&key_physical_attrs 100 100 875 550 0 0 0> // KEY_101
+			,<&key_physical_attrs 100 100 974 550 0 0 0> // KEY_102
+			,<&key_physical_attrs 100 100 1075 550 0 0 0> // KEY_103
+			,<&key_physical_attrs 100 100 1175 550 0 0 0> // KEY_104
+			,<&key_physical_attrs 225 100 1275 550 0 0 0> // KEY_105
+			,<&key_physical_attrs 100 100 1900 550 0 0 0> // KEY_109
+			,<&key_physical_attrs 100 100 2000 550 0 0 0> // KEY_110
+			,<&key_physical_attrs 100 100 2100 550 0 0 0> // KEY_111
+			,<&key_physical_attrs 100 100 2200 550 0 0 0> // KEY_112
+			,<&key_physical_attrs 225 100 0 650 0 0 0> // KEY_115
+			,<&key_physical_attrs 100 100 225 650 0 0 0> // KEY_116
+			,<&key_physical_attrs 100 100 324 650 0 0 0> // KEY_117
+			,<&key_physical_attrs 100 100 425 650 0 0 0> // KEY_118
+			,<&key_physical_attrs 100 100 524 650 0 0 0> // KEY_119
+			,<&key_physical_attrs 100 100 625 650 0 0 0> // KEY_120
+			,<&key_physical_attrs 100 100 724 650 0 0 0> // KEY_121
+			,<&key_physical_attrs 100 100 825 650 0 0 0> // KEY_122
+			,<&key_physical_attrs 100 100 925 650 0 0 0> // KEY_123
+			,<&key_physical_attrs 100 100 1024 650 0 0 0> // KEY_124
+			,<&key_physical_attrs 100 100 1125 650 0 0 0> // KEY_125
+			,<&key_physical_attrs 275 100 1225 650 0 0 0> // KEY_126
+			,<&key_physical_attrs 100 100 1650 650 0 0 0> // KEY_128
+			,<&key_physical_attrs 100 100 1900 650 0 0 0> // KEY_130
+			,<&key_physical_attrs 100 100 2000 650 0 0 0> // KEY_131
+			,<&key_physical_attrs 100 100 2100 650 0 0 0> // KEY_132
+			,<&key_physical_attrs 125 100 0 750 0 0 0> // KEY_135
+			,<&key_physical_attrs 125 100 125 750 0 0 0> // KEY_136
+			,<&key_physical_attrs 125 100 250 750 0 0 0> // KEY_137
+			,<&key_physical_attrs 625 100 375 750 0 0 0> // KEY_138
+			,<&key_physical_attrs 125 100 1000 750 0 0 0> // KEY_139
+			,<&key_physical_attrs 125 100 1125 750 0 0 0> // KEY_140
+			,<&key_physical_attrs 125 100 1250 750 0 0 0> // KEY_141
+			,<&key_physical_attrs 125 100 1375 750 0 0 0> // KEY_142
+			,<&key_physical_attrs 100 100 1550 750 0 0 0> // KEY_143
+			,<&key_physical_attrs 100 100 1650 750 0 0 0> // KEY_144
+			,<&key_physical_attrs 100 100 1750 750 0 0 0> // KEY_145
+			,<&key_physical_attrs 100 100 1900 750 0 0 0> // KEY_146
+			,<&key_physical_attrs 100 100 2000 750 0 0 0> // KEY_147
+			,<&key_physical_attrs 100 100 2100 750 0 0 0> // KEY_148
+			,<&key_physical_attrs 100 200 2200 650 0 0 0>; // KEY_149
 	};
 
 	kscan0: kscan {
@@ -535,4 +656,10 @@
 		blending-mode = <BLENDING_MODE_NORMAL>;
 		colors = <HSL(0, 0, 0)>;
 	};
+};
+
+&zephyr_udc0 {
+    studio_rpc_usb_uart: studio_rpc_usb_uart {
+        compatible = "zephyr,cdc-acm-uart";
+    };
 };

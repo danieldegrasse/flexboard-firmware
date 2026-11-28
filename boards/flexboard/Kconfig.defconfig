@@ -3,9 +3,6 @@
 
 if BOARD_FLEXBOARD
 
-config BOARD
-	default "flexboard"
-
 config OSC_XTAL0_FREQ
 	default 8000000
 
@@ -17,6 +14,9 @@ config MCG_VDIV0
 
 config MCG_FCRDIV
 	default 0
+
+config NUM_IRQS
+	default 81
 
 # Board uses MCUBoot for all application images
 config BOOTLOADER_MCUBOOT
